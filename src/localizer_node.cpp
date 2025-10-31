@@ -289,7 +289,7 @@ private:
         pose_msg->orientation.x = data.quat_x;
         pose_msg->orientation.y = data.quat_y;
         pose_msg->orientation.z = data.quat_z;
-        pose_pub_->publish(std::move(pose_msg));
+        // pose_pub_->publish(std::move(pose_msg));
 
         // Create and broadcast Transform
         geometry_msgs::msg::TransformStamped t;
@@ -303,7 +303,7 @@ private:
         t.transform.rotation.x = data.quat_x;
         t.transform.rotation.y = data.quat_y;
         t.transform.rotation.z = data.quat_z;
-        tf_broadcaster_->sendTransform(t);
+        // tf_broadcaster_->sendTransform(t);
     }
 
     rclcpp::TimerBase::SharedPtr timer_;
