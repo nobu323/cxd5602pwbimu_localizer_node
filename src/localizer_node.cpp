@@ -97,10 +97,10 @@ public:
         // Create publishers
         imu_pub_ = this->create_publisher<sensor_msgs::msg::Imu>("imu/data", 10);
         imu_raw_pub_ = this->create_publisher<sensor_msgs::msg::Imu>("imu/data_raw", 10);
-        pose_pub_ = this->create_publisher<geometry_msgs::msg::Pose>("pose", 10);
+        // pose_pub_ = this->create_publisher<geometry_msgs::msg::Pose>("pose", 10);
 
         // Create TF broadcaster
-        tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
+        // tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
 
         try {
             serial_port_.Open(serial_port_param);
@@ -281,36 +281,36 @@ private:
         imu_raw_pub_->publish(std::move(imu_raw_msg));
 
         // Create and publish Pose message
-        auto pose_msg = std::make_unique<geometry_msgs::msg::Pose>();
-        pose_msg->position.x = data.position_x;
-        pose_msg->position.y = data.position_y;
-        pose_msg->position.z = data.position_z;
-        pose_msg->orientation.w = data.quat_w;
-        pose_msg->orientation.x = data.quat_x;
-        pose_msg->orientation.y = data.quat_y;
-        pose_msg->orientation.z = data.quat_z;
-        pose_pub_->publish(std::move(pose_msg));
+        // auto pose_msg = std::make_unique<geometry_msgs::msg::Pose>();
+        // pose_msg->position.x = data.position_x;
+        // pose_msg->position.y = data.position_y;
+        // pose_msg->position.z = data.position_z;
+        // pose_msg->orientation.w = data.quat_w;
+        // pose_msg->orientation.x = data.quat_x;
+        // pose_msg->orientation.y = data.quat_y;
+        // pose_msg->orientation.z = data.quat_z;
+        // pose_pub_->publish(std::move(pose_msg));
 
         // Create and broadcast Transform
-        geometry_msgs::msg::TransformStamped t;
-        t.header.stamp = now;
-        t.header.frame_id = tf_parent_frame_;
-        t.child_frame_id = tf_child_frame_;
-        t.transform.translation.x = data.position_x;
-        t.transform.translation.y = data.position_y;
-        t.transform.translation.z = data.position_z;
-        t.transform.rotation.w = data.quat_w;
-        t.transform.rotation.x = data.quat_x;
-        t.transform.rotation.y = data.quat_y;
-        t.transform.rotation.z = data.quat_z;
-        tf_broadcaster_->sendTransform(t);
+        // geometry_msgs::msg::TransformStamped t;
+        // t.header.stamp = now;
+        // t.header.frame_id = tf_parent_frame_;
+        // t.child_frame_id = tf_child_frame_;
+        // t.transform.translation.x = data.position_x;
+        // t.transform.translation.y = data.position_y;
+        // t.transform.translation.z = data.position_z;
+        // t.transform.rotation.w = data.quat_w;
+        // t.transform.rotation.x = data.quat_x;
+        // t.transform.rotation.y = data.quat_y;
+        // t.transform.rotation.z = data.quat_z;
+        // tf_broadcaster_->sendTransform(t);
     }
 
     rclcpp::TimerBase::SharedPtr timer_;
     rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr imu_pub_;
     rclcpp::Publisher<sensor_msgs::msg::Imu>::SharedPtr imu_raw_pub_;
-    rclcpp::Publisher<geometry_msgs::msg::Pose>::SharedPtr pose_pub_;
-    std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
+    // rclcpp::Publisher<geometry_msgs::msg::Pose>::SharedPtr pose_pub_;
+    // std::unique_ptr<tf2_ros::TransformBroadcaster> tf_broadcaster_;
     rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr reset_service_;
     
     std::string tf_parent_frame_;
